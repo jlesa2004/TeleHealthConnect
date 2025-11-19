@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TeleHealthConnect</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { font-family: 'Roboto', sans-serif; margin:0; padding:0; color:#333; line-height:1.6; }
+    header, nav, footer { background-color: #f5f7fa; padding: 20px 10%; }
+    nav a { margin: 0 15px; color:#4A90E2; font-weight:500; text-decoration:none; }
+    h1,h2,h3,h4 { color:#333; }
+    button { background-color:#50C878; color:white; border:none; padding:10px 20px; cursor:pointer; border-radius:5px; }
+    button:hover { background-color:#3aa061; }
+    section { padding:60px 10%; }
+    .container { max-width:1200px; margin:0 auto; }
+    .card { background-color:#fff; padding:20px; border-radius:10px; box-shadow:0px 4px 8px rgba(0,0,0,0.1); margin:20px 0; }
+    .flex { display:flex; flex-wrap:wrap; gap:20px; }
+    .flex .card { flex:1 1 300px; }
+    img { max-width:100%; border-radius:10px; }
+    .hero { text-align:center; padding:80px 10%; background:#eaf4f7; }
+    .hero h1 { font-size:2.8em; margin-bottom:20px; }
+    .hero p { font-size:1.2em; margin-bottom:30px; }
+    .testimonial { background-color:#f0f8ff; padding:20px; border-left:5px solid #4A90E2; margin-bottom:20px; }
+    form input, form textarea { width:100%; padding:10px; margin-bottom:15px; border:1px solid #ccc; border-radius:5px; }
+    form textarea { resize: vertical; height:120px; }
+    .dashboard { background-color:#fefefe; padding:20px; border-radius:10px; box-shadow:0px 4px 8px rgba(0,0,0,0.1); margin-top:10px; }
+    #appointmentForm { display:none; margin-top:10px; padding:15px; border:1px solid #ccc; border-radius:5px; }
+  </style>
+</head>
+<body>
+
+<!-- Header & Navigation -->
+<header>
+  <div class="container">
+    <h1>TeleHealthConnect</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#features">Features</a>
+      <a href="#about">About Us</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+  <h1>Your Health, Anytime, Anywhere</h1>
+  <p>Manage your health from home with secure virtual visits and real-time monitoring. TeleHealthConnect makes chronic care simpler and safer.</p>
+  <button onclick="toggleAppointment()">Book a Demo</button>
+  <button onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'});">Learn More</button>
+
+  <!-- Hidden appointment form -->
+  <div id="appointmentForm">
+    <p>Enter your name and email to schedule a demo:</p>
+    <input type="text" placeholder="Name">
+    <input type="email" placeholder="Email">
+    <button onclick="alert('Demo Submitted!'); toggleAppointment();">Submit</button>
+  </div>
+</section>
+
+<!-- Quick Info Cards -->
+<section class="container flex">
+  <div class="card">
+    <h2>Who We Help</h2>
+    <p>Patients with chronic conditions, caregivers, and healthcare clinics. Everyone stays informed and connected.</p>
+  </div>
+  <div class="card">
+    <h2>How It Works</h2>
+    <p>Virtual visits, secure dashboard tracking, and offline home kits help manage your care at home.</p>
+  </div>
+  <div class="card">
+    <h2>Why It Matters</h2>
+    <p>Better monitoring, fewer hospital visits, and personalized guidance lead to improved health outcomes.</p>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section id="features">
+  <div class="container">
+    <h2>Features</h2>
+    <div class="flex">
+      <div class="card">
+        <h3>Virtual Appointments</h3>
+        <p>Book appointments online and connect with your provider via secure video visits.</p>
+      </div>
+      <div class="card">
+        <h3>Interactive Dashboard</h3>
+        <p>Track your health metrics like blood sugar, blood pressure, and activity levels.</p>
+        <div class="dashboard">
+          <canvas id="healthChart" width="400" height="200"></canvas>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Offline Support Kit</h3>
+        <p>Receive printed guides and home tools to support your care between visits.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About Us Section -->
+<section id="about">
+  <div class="container">
+    <h2>About Us</h2>
+    <p>Our mission is to make healthcare accessible, secure, and patient-centered. Our team combines clinical expertise and technology to create real-world solutions.</p>
+    <h3>Meet the Team</h3>
+    <div class="flex">
+      <div class="card">
+        <h4>Jane Doe, MD</h4>
+        <p>Chief Medical Officer – Ensures clinical accuracy and quality of care.</p>
+      </div>
+      <div class="card">
+        <h4>John Smith, CTO</h4>
+        <p>Lead Developer – Builds the technical platform for secure telehealth.</p>
+      </div>
+      <div class="card">
+        <h4>Mary Lee, UX Designer</h4>
+        <p>Designs intuitive interfaces for patients and providers.</p>
+      </div>
+    </div>
+    <p><strong>HIPAA Compliance:</strong> All data is encrypted and meets healthcare privacy standards.</p>
+  </div>
+</section>
+
+<!-- Testimonials Section -->
+<section id="testimonials">
+  <div class="container">
+    <h2>Testimonials</h2>
+    <div class="testimonial">
+      <p>"TeleHealthConnect helped me track my blood sugar daily and prevented a hospital visit. I feel more in control of my health." – Patient A</p>
+    </div>
+    <div class="testimonial">
+      <p>"With the dashboard, I can see all my patients' updates in real time and intervene when needed. Chronic care is now easier." – Dr. Smith</p>
+    </div>
+    <div class="testimonial">
+      <p>Research shows remote monitoring reduces hospital readmissions by up to 25% and improves adherence. (American Telemedicine Association, 2023)</p>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact">
+  <div class="container">
+    <h2>Get Started</h2>
+    <p>Request a demo or download our patient information PDF kit.</p>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea placeholder="Message or request" required></textarea>
+      <button type="submit">Submit</button>
+    </form>
+    <h3>FAQ</h3>
+    <p><strong>How secure is my data?</strong> All data is encrypted and HIPAA compliant.</p>
+    <p><strong>How does the offline kit work?</strong> It includes printed guides and tools for home care.</p>
+    <p><strong>Can I use TeleHealthConnect on my phone?</strong> Yes, the site and platform are mobile-friendly.</p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <p>&copy; 2025 TeleHealthConnect | Privacy & Security | Terms of Use</p>
+  </div>
+</footer>
+
+<script>
+  // Toggle appointment form
+  function toggleAppointment() {
+    const form = document.getElementById('appointmentForm');
+    form.style.display = form.style.display === 'none' ? 'block' : 'none';
+  }
+
+  // Chart.js demo for health metrics
+  const ctx = document.getElementById('healthChart').getContext('2d');
+  const chart = new Chart(ctx, {
+      type: 'line',
+      data: {
+          labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+          datasets: [{
+              label: 'Blood Sugar (mg/dL)',
+              data: [110, 115, 108, 120, 112],
+              borderColor: '#4A90E2',
+              fill: false,
+              tension: 0.1
+          }]
+      },
+      options: {
+          responsive: true,
+          plugins: { legend: { display: true } }
+      }
+  });
+</script>
+
+</body>
+</html>
